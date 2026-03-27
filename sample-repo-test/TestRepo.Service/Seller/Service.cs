@@ -38,7 +38,10 @@ public class Service : IService
             };
             _dbContext.Add(seller);
             var sellerResult = await _dbContext.SaveChangesAsync();
-             if(sellerResult > 0) throw new Exception("Add Seller Successfully");
+            if (sellerResult > 0)
+            {
+                return "sucsess"; 
+            }
              
         }
         

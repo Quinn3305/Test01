@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TetPee.Repository;
 using TetPee.Service.User;
@@ -20,6 +21,13 @@ public class UserController: ControllerBase
     public async Task<IActionResult> CreateCategory(Request.CreateUser request)
     {
         var result = await _userService.CreateUser(request);
+        return Ok(result);
+    }
+    [Authorize(Roles = "Admin")]
+    [HttpGet("")]
+    public async Task<IActionResult> GetUsers(string? searchTerm, int pageSize = 10 , int pageIndex = 1)
+    {
+        var result = await _userService.GetUsers(searchTerm, pageSize, pageIndex);
         return Ok(result);
     }
 }
